@@ -2,7 +2,7 @@
 
 ## Setup
 ```bash
-git clone https://github.com/andlo/ovos-skill-convert.git
+git clone https://github.com/emkay-voice/ovos-skill-convert.git
 cd ovos-skill-convert
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[test]"

@@ -8,7 +8,7 @@ read with [numtag](https://github.com/TigreGotico/numtag).
 It is made for [Emkay](https://github.com/emkay-voice/emkay), OpenVoiceOS in
 the browser, and works on any [OpenVoiceOS](https://openvoiceos.org).
 
-[![Build](https://github.com/andlo/ovos-skill-convert/actions/workflows/publish.yml/badge.svg)](https://github.com/andlo/ovos-skill-convert/actions/workflows/publish.yml)
+[![Build](https://github.com/emkay-voice/ovos-skill-convert/actions/workflows/publish.yml/badge.svg)](https://github.com/emkay-voice/ovos-skill-convert/actions/workflows/publish.yml)
 [![PyPI version](https://img.shields.io/pypi/v/ovos-skill-convert.svg)](https://pypi.org/project/ovos-skill-convert/)
 
 > **This is an early-stage scaffold (0.0.x).** 19 of 21 categories from
