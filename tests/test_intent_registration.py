@@ -1,3 +1,17 @@
+# Copyright 2026 emkay-voice
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 """Registration workarounds for the current stable ovos-padatious /
 ovos-workshop - see _protect_slot_endings() and _register_unit_entities()."""
 from pathlib import Path
@@ -23,12 +37,12 @@ def test_lines_ending_in_a_slot_are_padded(wired):
     skill, service = wired
     original = service.register_padatious_intent
     skill._protect_slot_endings()
-    service.register_padatious_intent("x:convert.intent", str(LOCALE / "en-us" / "convert.intent"), "en-US")
+    service.register_padatious_intent("x:convert.intent", str(LOCALE / "en-US" / "convert.intent"), "en-US")
 
     name, padded_path, lang, _ = original.call_args.args
     assert (name, lang) == ("x:convert.intent", "en-US")
     padded = Path(padded_path).read_text(encoding="utf-8").splitlines()
-    source = (LOCALE / "en-us" / "convert.intent").read_text(encoding="utf-8").splitlines()
+    source = (LOCALE / "en-US" / "convert.intent").read_text(encoding="utf-8").splitlines()
     assert len(padded) == len(source)
     for src, out in zip(source, padded):
         assert out == (f"{src} ?" if src.endswith("}") else src)
@@ -41,7 +55,7 @@ def test_padded_samples_keep_their_closing_brace_after_padatious_normalisation(w
     skill, service = wired
     original = service.register_padatious_intent
     skill._protect_slot_endings()
-    service.register_padatious_intent("x:convert.intent", str(LOCALE / "en-us" / "convert.intent"), "en-US")
+    service.register_padatious_intent("x:convert.intent", str(LOCALE / "en-US" / "convert.intent"), "en-US")
     for line in Path(original.call_args.args[1]).read_text(encoding="utf-8").splitlines():
         # what ovos-padatious 1.4.3's normalize_utterances() does to each sample
         assert line.rstrip(string.punctuation).count("{") == line.count("}"), line

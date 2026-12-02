@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-skill-convert"
+version = "0.1.0a1"
+description = "Local, offline unit conversion - no cloud dependency, no API key. Covers length, mass, temperature, time, speed, area, volume, angle, density, pressure, force, energy, power, torque, acceleration, concentration, computer, and flow."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "skill", "voice", "assistant", "emkay", "utility", "converter", "units", "measurement"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Education",
+]
+dependencies = [
+    "ovos-workshop>=0.0.15,<10.0.0",
+    "Pint>=0.21",
+    "numtag>=0.19.0a1"
+,
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-skill-convert"
+Issues = "https://github.com/emkay-voice/ovos-skill-convert/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-skill-convert/main/icon.png"
+
+[project.entry-points."opm.skill"]
+"ovos-skill-convert.emkay-voice" = "ovos_skill_convert:UnitConverter"
+
+[tool.setuptools]
+packages = ["ovos_skill_convert"]
+
+[tool.setuptools.package-dir]
+ovos_skill_convert = ""
+
+[tool.setuptools.package-data]
+ovos_skill_convert = ["locale/**/*", "*.json", "*.png", "*.svg"]

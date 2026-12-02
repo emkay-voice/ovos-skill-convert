@@ -1,3 +1,17 @@
+# Copyright 2026 emkay-voice
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 """
 skill OVOS Unit Converter
 
@@ -292,7 +306,10 @@ class UnitConverter(OVOSSkill):
         base = Path(__file__).resolve().parent / "locale"
         for lang in self.native_langs:
             for name in UNIT_ENTITIES:
-                path = base / lang.lower() / f"{name}.entity"
+                # the locale folders are named en-US, da-DK; lang may come
+                # in any case
+                folder = next((d for d in base.iterdir() if d.name.lower() == lang.lower()), base / lang)
+                path = folder / f"{name}.entity"
                 if not path.is_file():
                     continue
                 try:

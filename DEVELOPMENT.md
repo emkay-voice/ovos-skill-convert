@@ -5,8 +5,7 @@
 git clone https://github.com/andlo/ovos-skill-convert.git
 cd ovos-skill-convert
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e .
-pip install -r requirements-test.txt
+pip install -e ".[test]"
 ```
 
 ## Running tests
@@ -120,56 +119,17 @@ Same discipline as the rest of the OVOS projects here:
   contamination on the live device.
 - Test device: `ovos@192.168.65.43` (systemd/venv install).
 
-## Versioning
+## Versioning and releasing
 
-`version.py` follows `VERSION_MAJOR.VERSION_MINOR.VERSION_BUILD[aVERSION_ALPHA]`.
-
-This project stays on **0.0.x** until the length category is stable
-and at least one more category has gone through the review process
-above - at that point we bump to **0.1.0**. Until then, every release
-is a `0.0.x` bump of `VERSION_BUILD`.
-
-## Releasing
-
-Releases are tag-triggered (`v*`), and build/publish both the PyPI
-package and a container image from the same commit:
+The version is `version` in `pyproject.toml` (PEP 440: `0.1.0a1`, `0.1.0`).
+Pushing a tag `vX.Y.Z` that matches it runs the tests, builds the wheel,
+publishes it to PyPI (trusted publishing) and makes a GitHub release with the
+commits since the previous tag - see `.github/workflows/publish.yml`.
 
 ```bash
-# bump VERSION_BUILD (or MINOR, once we're past 0.0.x) in version.py
-git add version.py
-git commit -m "chore: bump version to 0.0.X"
-git tag vX.Y.Z
+git commit -am "0.1.0a2"
+git tag v0.1.0a2
 git push && git push --tags
-```
-
-This triggers, in order:
-1. `.github/workflows/test.yml` - must pass first.
-2. `.github/workflows/publish.yml` - builds and publishes to PyPI
-   (uses PyPI's trusted publishing / OIDC, no stored token needed).
-3. `.github/workflows/docker-publish.yml` - builds and pushes
-   `ghcr.io/andlo/ovos-skill-convert:X.Y.Z` and `:latest`.
-
-### One-time PyPI setup (not yet done)
-
-Trusted publishing needs to be configured on the PyPI project side
-before the first tagged release: create the project on PyPI (or claim
-it on first manual upload), then add GitHub Actions as a trusted
-publisher for the `andlo/ovos-skill-convert` repo, workflow
-`publish.yml`, environment `pypi`. No API token needs to live in
-GitHub secrets with this approach.
-
-## Container image
-
-`ghcr.io/andlo/ovos-skill-convert` bundles the skill for use in a
-containerized OVOS setup (same pattern as `ovos-tui-client`'s
-companion image: built from local source in the same tagged commit
-that goes to PyPI, not pulled from PyPI after the fact, to avoid a
-race between "is the new version live on PyPI yet" and "the image
-build already started").
-
-Build locally:
-```bash
-docker build -t ovos-skill-convert:dev .
 ```
 
 ## Style / conventions

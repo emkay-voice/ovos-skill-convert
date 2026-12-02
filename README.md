@@ -5,7 +5,10 @@ dependency, no API key. Conversion math is done with
 [pint](https://pint.readthedocs.io/), numbers (digits in the language's own notation, and spoken numbers) are
 read with [numtag](https://github.com/TigreGotico/numtag).
 
-[![Tests](https://github.com/andlo/ovos-skill-convert/actions/workflows/test.yml/badge.svg)](https://github.com/andlo/ovos-skill-convert/actions/workflows/test.yml)
+It is made for [Emkay](https://github.com/emkay-voice/emkay), OpenVoiceOS in
+the browser, and works on any [OpenVoiceOS](https://openvoiceos.org).
+
+[![Build](https://github.com/andlo/ovos-skill-convert/actions/workflows/publish.yml/badge.svg)](https://github.com/andlo/ovos-skill-convert/actions/workflows/publish.yml)
 [![PyPI version](https://img.shields.io/pypi/v/ovos-skill-convert.svg)](https://pypi.org/project/ovos-skill-convert/)
 
 > **This is an early-stage scaffold (0.0.x).** 19 of 21 categories from
@@ -189,3 +192,7 @@ See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Tags
 #converter #units #measurement #utility #offline
+
+## Licence
+
+Apache-2.0
