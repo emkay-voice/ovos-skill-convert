@@ -1,0 +1,3 @@
+converte {quantity} a {to_unit}
+cantos {to_unit} son {quantity}
+que son {quantity} en {to_unit}

@@ -1,0 +1,22 @@
+{
+  "skill_id": "ovos-skill-convert.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-convert",
+  "package_name": "ovos-skill-convert",
+  "pip_spec": "ovos-skill-convert",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Unitate bihurgailua",
+  "description": "Unitate bihurgailu bat - luzera, pisua, bolumena, tenperatura, abiadura eta gehiago, ahotsez. Konexiorik gabe.",
+  "examples": [
+    "bihurtu 5 kilometro metro unitatera",
+    "zenbat gramo dira 2 kilo"
+  ],
+  "tags": [
+    "utility",
+    "converter",
+    "units",
+    "measurement",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-convert/main/icon.png"
+}

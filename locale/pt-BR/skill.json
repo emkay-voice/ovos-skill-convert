@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-convert.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-convert",
+  "package_name": "ovos-skill-convert",
+  "pip_spec": "ovos-skill-convert",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Conversor de unidades",
+  "description": "Um conversor de unidades - comprimento, peso, volume, temperatura, velocidade e mais, por voz. Totalmente offline.",
+  "examples": [
+    "converta 5 quilômetros para metros",
+    "quantos gramas são 2 quilos",
+    "quanto é 30 graus celsius em fahrenheit"
+  ],
+  "tags": [
+    "utility",
+    "converter",
+    "units",
+    "measurement",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-convert/main/icon.png"
+}

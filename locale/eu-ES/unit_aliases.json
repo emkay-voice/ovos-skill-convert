@@ -1,0 +1,125 @@
+{
+  "_notes": [
+    "Machine-translated first pass; 'milia' and 'libra' are not mapped (ambiguous), 'zp' is metric horsepower (zaldi-potentzia)."
+  ],
+  "_never_map": [
+    "milia",
+    "libra"
+  ],
+  "length": {
+    "zentimetro": "cm",
+    "cm": "cm",
+    "milimetro": "mm",
+    "mm": "mm",
+    "metro": "m",
+    "m": "m",
+    "kilometro": "km",
+    "km": "km",
+    "hazbete": "in",
+    "oin": "ft"
+  },
+  "mass": {
+    "gramo": "g",
+    "g": "g",
+    "miligramo": "mg",
+    "mg": "mg",
+    "kilogramo": "kg",
+    "kilo": "kg",
+    "kg": "kg",
+    "tona": "metric_ton",
+    "tonak": "metric_ton"
+  },
+  "temperature": {
+    "celsius": "degC",
+    "fahrenheit": "degF",
+    "kelvin": "kelvin"
+  },
+  "time": {
+    "segundo": "second",
+    "segundoak": "second",
+    "minutu": "minute",
+    "minutuak": "minute",
+    "ordu": "hour",
+    "orduak": "hour",
+    "egun": "day",
+    "egunak": "day",
+    "aste": "week",
+    "asteak": "week",
+    "urte": "year",
+    "urteak": "year"
+  },
+  "speed": {
+    "metro segundoko": "m/s",
+    "kilometro orduko": "km/h",
+    "korapilo": "knot"
+  },
+  "area": {
+    "metro karratu": "m**2",
+    "kilometro karratu": "km**2",
+    "hektarea": "hectare"
+  },
+  "volume": {
+    "litro": "liter",
+    "mililitro": "milliliter",
+    "dezilitro": "deciliter",
+    "koilarakada": "tablespoon",
+    "koilaratxokada": "teaspoon"
+  },
+  "angle": {
+    "gradu": "degree",
+    "radian": "radian"
+  },
+  "density": {
+    "kilogramo metro kubiko bakoitzeko": "kg/m**3",
+    "gramo zentimetro kubiko bakoitzeko": "g/cm**3",
+    "gramo mililitro bakoitzeko": "g/mL"
+  },
+  "pressure": {
+    "pascal": "pascal",
+    "kilopascal": "kPa",
+    "bar": "bar",
+    "atmosfera": "atm"
+  },
+  "force": {
+    "newton": "newton"
+  },
+  "energy": {
+    "joule": "joule",
+    "kilojoule": "kilojoule",
+    "kaloria": "calorie",
+    "kilokaloria": "kilocalorie",
+    "kilowatt ordu": "kilowatt_hour"
+  },
+  "power": {
+    "watt": "watt",
+    "kilowatt": "kilowatt",
+    "zaldi-potentzia": "metric_horsepower",
+    "zp": "metric_horsepower"
+  },
+  "torque": {
+    "newton metro": "newton*meter"
+  },
+  "acceleration": {
+    "metro segundoko karratuan": "m/s**2",
+    "grabitatea": "standard_gravity"
+  },
+  "concentration": {
+    "mol litroko": "mol/L",
+    "ehuneko": "percent"
+  },
+  "computer": {
+    "bit": "bit",
+    "byte": "byte",
+    "kilobyte": "kilobyte",
+    "megabyte": "megabyte",
+    "gigabyte": "gigabyte",
+    "terabyte": "terabyte"
+  },
+  "flow": {
+    "litro minutuko": "liter/minute",
+    "metro kubiko orduko": "m**3/hour"
+  },
+  "light": {
+    "lux": "lux"
+  }
+}

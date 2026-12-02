@@ -12,8 +12,8 @@ the browser, and works on any [OpenVoiceOS](https://openvoiceos.org).
 [![PyPI version](https://img.shields.io/pypi/v/ovos-skill-convert.svg)](https://pypi.org/project/ovos-skill-convert/)
 
 > **This is an early-stage scaffold (0.0.x).** 19 of 21 categories from
-> the original brief are wired up in English and Danish; 6 more
-> languages have a first machine-translated pass (see "Status" -
+> the original brief are wired up in English and Danish; the other 10
+> languages of Emkay have a first machine-translated pass (see "Status" -
 > quality bar is lower than en-us/da-dk for those). Not ready for the
 > OVOS Skill Store yet.
 
@@ -94,12 +94,12 @@ cover it. Lumen/candela conversions remain out of scope.
 |---|---|
 | `en-us` | Reference implementation, ~300 aliases, verified against `pint` unit-by-unit |
 | `da-dk` | Native-speaker level - every false-friend trap actively hunted, not just translated |
-| `de-de`, `es-es`, `fr-fr`, `it-it`, `nl-nl`, `pt-pt` | **First machine-translated pass, NOT native-speaker verified.** Same category structure as en-us, smaller alias sets (~80 each), the highest-confidence false-friend patterns applied by generalizing from the da-dk findings (see below) - but not fact-checked with the same rigor. Treat as a starting point; each file's `"_notes"` key flags what's unverified. |
+| `de-de`, `es-es`, `fr-fr`, `it-it`, `nl-nl`, `pt-pt`, `pt-br`, `ca-es`, `gl-es`, `eu-es` | **First machine-translated pass, NOT native-speaker verified.** Same category structure as en-us, smaller alias sets (~80 each), the highest-confidence false-friend patterns applied by generalizing from the da-dk findings (see below) - but not fact-checked with the same rigor. Treat as a starting point; each file's `"_notes"` key flags what's unverified. |
 
 Every unit string used anywhere was checked against the installed
 `pint` registry before being added (see `DEVELOPMENT.md` for the
 verification method) - none of it is guessed, even in the lower-
-confidence languages. What's *not* verified in the new 6 is whether
+confidence languages. What's *not* verified in those 10 is whether
 the chosen alias words match how people actually speak in each
 language - that needs native-speaker review.
 

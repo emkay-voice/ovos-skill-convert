@@ -1,0 +1,125 @@
+{
+  "_notes": [
+    "Machine-translated first pass; 'milla' and 'lliura' are not mapped (regional/ambiguous), 'cv' is metric horsepower."
+  ],
+  "_never_map": [
+    "milla",
+    "lliura"
+  ],
+  "length": {
+    "centímetre": "cm",
+    "cm": "cm",
+    "mil·límetre": "mm",
+    "mm": "mm",
+    "metre": "m",
+    "m": "m",
+    "quilòmetre": "km",
+    "km": "km",
+    "polzada": "in",
+    "peu": "ft"
+  },
+  "mass": {
+    "gram": "g",
+    "g": "g",
+    "mil·ligram": "mg",
+    "mg": "mg",
+    "quilogram": "kg",
+    "quilo": "kg",
+    "kg": "kg",
+    "tona": "metric_ton",
+    "tones": "metric_ton"
+  },
+  "temperature": {
+    "celsius": "degC",
+    "fahrenheit": "degF",
+    "kelvin": "kelvin"
+  },
+  "time": {
+    "segon": "second",
+    "segons": "second",
+    "minut": "minute",
+    "minuts": "minute",
+    "hora": "hour",
+    "hores": "hour",
+    "dia": "day",
+    "dies": "day",
+    "setmana": "week",
+    "setmanes": "week",
+    "any": "year",
+    "anys": "year"
+  },
+  "speed": {
+    "metre per segon": "m/s",
+    "quilòmetre per hora": "km/h",
+    "nus": "knot"
+  },
+  "area": {
+    "metre quadrat": "m**2",
+    "quilòmetre quadrat": "km**2",
+    "hectàrea": "hectare"
+  },
+  "volume": {
+    "litre": "liter",
+    "mil·lilitre": "milliliter",
+    "decilitre": "deciliter",
+    "cullerada": "tablespoon",
+    "culleradeta": "teaspoon"
+  },
+  "angle": {
+    "grau": "degree",
+    "radiant": "radian"
+  },
+  "density": {
+    "quilogram per metre cúbic": "kg/m**3",
+    "gram per centímetre cúbic": "g/cm**3",
+    "gram per mil·lilitre": "g/mL"
+  },
+  "pressure": {
+    "pascal": "pascal",
+    "quilopascal": "kPa",
+    "bar": "bar",
+    "atmosfera": "atm"
+  },
+  "force": {
+    "newton": "newton"
+  },
+  "energy": {
+    "joule": "joule",
+    "quilojoule": "kilojoule",
+    "caloria": "calorie",
+    "quilocaloria": "kilocalorie",
+    "quilowatt hora": "kilowatt_hour"
+  },
+  "power": {
+    "watt": "watt",
+    "quilowatt": "kilowatt",
+    "cavall de vapor": "metric_horsepower",
+    "cv": "metric_horsepower"
+  },
+  "torque": {
+    "newton metre": "newton*meter"
+  },
+  "acceleration": {
+    "metre per segon al quadrat": "m/s**2",
+    "gravetat": "standard_gravity"
+  },
+  "concentration": {
+    "mol per litre": "mol/L",
+    "per cent": "percent"
+  },
+  "computer": {
+    "bit": "bit",
+    "byte": "byte",
+    "kilobyte": "kilobyte",
+    "megabyte": "megabyte",
+    "gigabyte": "gigabyte",
+    "terabyte": "terabyte"
+  },
+  "flow": {
+    "litre per minut": "liter/minute",
+    "metre cúbic per hora": "m**3/hour"
+  },
+  "light": {
+    "lux": "lux"
+  }
+}

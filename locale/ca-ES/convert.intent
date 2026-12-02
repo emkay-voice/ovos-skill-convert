@@ -1,0 +1,3 @@
+converteix {quantity} a {to_unit}
+quants {to_unit} són {quantity}
+què són {quantity} en {to_unit}
