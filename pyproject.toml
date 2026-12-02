@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-convert"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Local, offline unit conversion - no cloud dependency, no API key. Covers length, mass, temperature, time, speed, area, volume, angle, density, pressure, force, energy, power, torque, acceleration, concentration, computer, and flow."
 readme = "README.md"
 license = {text = "Apache-2.0"}

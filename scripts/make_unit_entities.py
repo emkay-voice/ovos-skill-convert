@@ -52,10 +52,29 @@ def entity_text(lang_dir: Path) -> str:
     return HEADER + "\n".join(unit_words(lang_dir)) + "\n"
 
 
+def left_out_after_in(lang_dir: Path) -> list:
+    """Unit words that are also part of an everyday phrase after the
+    language's "in" ("i dag", "i år"): unit_aliases.json's
+    "_not_after_i". A language with such words gets in_unit.entity,
+    used by its intent lines where the unit follows "in"."""
+    data = json.loads((lang_dir / "unit_aliases.json").read_text(encoding="utf-8"))
+    return [w.strip().lower() for w in data.get("_not_after_i", [])]
+
+
+def in_entity_text(lang_dir: Path) -> str:
+    left_out = set(left_out_after_in(lang_dir))
+    return HEADER + "\n".join(w for w in unit_words(lang_dir) if w not in left_out) + "\n"
+
+
 def main() -> None:
     for lang_dir in sorted(p for p in LOCALE.iterdir() if (p / "unit_aliases.json").is_file()):
         text = entity_text(lang_dir)
         (lang_dir / "to_unit.entity").write_text(text, encoding="utf-8")
+        in_entity = lang_dir / "in_unit.entity"
+        if left_out_after_in(lang_dir):
+            in_entity.write_text(in_entity_text(lang_dir), encoding="utf-8")
+        elif in_entity.exists():
+            in_entity.unlink()
         stale = lang_dir / "from_unit.entity"
         if stale.exists():
             stale.unlink()

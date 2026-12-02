@@ -6,8 +6,8 @@ regn {quantity} om til {to_unit}
 hvor mange {to_unit} er {quantity}
 hvor mange {to_unit} er der i {quantity}
 hvor mange {to_unit} svarer {quantity} til
-hvad er {quantity} i {to_unit}
+hvad er {quantity} i {in_unit}
 hvad er {quantity} omregnet til {to_unit}
-hvad svarer {quantity} til i {to_unit}
-{quantity} i {to_unit}
+hvad svarer {quantity} til i {in_unit}
+{quantity} i {in_unit}
 {quantity} til {to_unit}

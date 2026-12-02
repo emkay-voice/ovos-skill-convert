@@ -46,3 +46,24 @@ def test_never_mapped_words_are_not_entities(lang):
     words = set(gen.unit_words(LOCALE / lang))
     assert not words & {w.lower() for w in data.get("_never_map", [])}
 
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_in_unit_entity_matches_unit_aliases(lang):
+    path = LOCALE / lang / "in_unit.entity"
+    if not gen.left_out_after_in(LOCALE / lang):
+        assert not path.exists()
+        return
+    assert path.read_text(encoding="utf-8") == gen.in_entity_text(LOCALE / lang), \
+        f"{path} is out of date - run python scripts/make_unit_entities.py"
+
+
+def test_danish_today_and_this_year_are_not_conversions():
+    """"hvilken dag er det i dag" and "hvad er vejret i dag" must not
+    fit "{quantity} i {in_unit}": in_unit leaves out "dag" and "år"."""
+    words = set((LOCALE / "da-DK" / "in_unit.entity").read_text(encoding="utf-8").split("\n")[1:])
+    assert not words & {"dag", "år"}
+    assert {"dage", "timer", "meter"} <= words
+    for name in ("convert.intent", "convert_last.intent"):
+        for line in (LOCALE / "da-DK" / name).read_text(encoding="utf-8").splitlines():
+            assert " i {to_unit}" not in line, line

@@ -241,7 +241,7 @@ def _load_unit_aliases_from_disk():
 MERGED_UNIT_ALIASES, NEVER_MAP = _load_unit_aliases_from_disk()
 
 
-UNIT_ENTITIES = ("to_unit",)
+UNIT_ENTITIES = ("to_unit", "in_unit")
 
 
 class UnitConverter(OVOSSkill):
@@ -499,7 +499,7 @@ class UnitConverter(OVOSSkill):
 
     @intent_handler("convert.intent")
     def handle_convert(self, message):
-        to_raw = message.data.get("to_unit")
+        to_raw = message.data.get("to_unit") or message.data.get("in_unit")
         value, from_raw = self._split_quantity(message.data.get("quantity"), self.lang)
 
         from_unit = self._resolve_unit(from_raw, self.lang)
@@ -540,7 +540,7 @@ class UnitConverter(OVOSSkill):
             self.speak_dialog("nothing_to_convert")
             return
 
-        to_raw = message.data.get("to_unit")
+        to_raw = message.data.get("to_unit") or message.data.get("in_unit")
         to_unit = self._resolve_unit(to_raw, self.lang)
         if not to_unit:
             self.speak_dialog("unit_not_understood")

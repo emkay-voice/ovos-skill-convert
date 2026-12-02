@@ -5,9 +5,11 @@
     "- 'pund' is NOT mapped at all - traditional Danish pund is exactly 500 g, not the imperial pound (453.6 g).",
     "- 'mil' is NOT mapped - the Scandinavian mile (10 km) is not the English mile.",
     "- 'hk'/'hestekraft' maps to metric_horsepower, NOT bare 'horsepower' (~1.4% different).",
-    "- bare 'grader' only means angle (degree), never temperature - 'celsius'/'fahrenheit'/'kelvin' must be said explicitly."
+    "- bare 'grader' only means angle (degree), never temperature - 'celsius'/'fahrenheit'/'kelvin' must be said explicitly.",
+    "- '_not_after_i' lists unit words left out of in_unit.entity, the {in_unit} slot that follows 'i' in the intents: 'i dag' and 'i år' mean today and this year, so 'hvilken dag er det i dag' and 'hvad er vejret i dag' would otherwise be taken as conversions. 'hvor mange dage/år ...' still uses {to_unit}."
   ],
   "_never_map": ["mil", "pund"],
+  "_not_after_i": ["dag", "år"],
   "length": {
     "centimeter": "cm",
     "cm": "cm",
