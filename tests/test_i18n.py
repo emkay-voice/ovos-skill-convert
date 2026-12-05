@@ -59,6 +59,14 @@ def test_light_lux_to_foot_candle_conversion():
     ("pk", "nl-nl", "metric_horsepower"),
     ("cent\u00edmetro", "pt-pt", "cm"),
     ("tonelada", "pt-pt", "metric_ton"),
+    ("centimeter", "sv-se", "cm"),
+    ("ton", "sv-se", "metric_ton"),
+    ("hk", "sv-se", "metric_horsepower"),
+    ("tum", "sv-se", "in"),
+    ("centimeter", "nb-no", "cm"),
+    ("tonn", "nb-no", "metric_ton"),
+    ("hk", "nb-no", "metric_horsepower"),
+    ("desiliter", "nb-no", "deciliter"),
 ])
 def test_new_language_core_aliases(skill, raw, lang, expected):
     assert skill._resolve_unit(raw.lower(), lang) == expected
@@ -77,6 +85,11 @@ def test_new_language_core_aliases(skill, raw, lang, expected):
     ("mijl", "nl-nl"),
     ("libra", "pt-pt"),
     ("milha", "pt-pt"),
+    ("mil", "sv-se"),        # the Scandinavian mile, 10 km - not the English mile
+    ("pund", "sv-se"),
+    ("skålpund", "sv-se"),
+    ("mil", "nb-no"),        # the Scandinavian mile, 10 km
+    ("pund", "nb-no"),
 ])
 def test_flagged_false_friend_words_stay_unmapped(skill, dangerous_word, lang):
     """These words are deliberately absent from their language's

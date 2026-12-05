@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-convert.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-convert",
+  "package_name": "ovos-skill-convert",
+  "pip_spec": "ovos-skill-convert",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Enhetsomvandlare",
+  "description": "En enhetsomvandlare – längd, vikt, volym, temperatur, hastighet och mer, med rösten. Helt offline.",
+  "examples": [
+    "konvertera 5 kilometer till meter",
+    "hur många gram är 2 kilo",
+    "vad är 30 grader celsius i fahrenheit"
+  ],
+  "tags": [
+    "utility",
+    "converter",
+    "units",
+    "measurement",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-convert/main/icon.png"
+}

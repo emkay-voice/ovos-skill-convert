@@ -145,6 +145,8 @@ CQ_CONVERT_PATTERNS = {
     "it-it": [(re.compile(r"^cosa sono (.+?)\s+in\s+(.+)$", re.I))],
     "nl-nl": [(re.compile(r"^wat is (.+?)\s+in\s+(.+)$", re.I))],
     "pt-pt": [(re.compile(r"^o que é (.+?)\s+em\s+(.+)$", re.I))],
+    "sv-se": [(re.compile(r"^vad är (.+?)\s+i\s+(.+)$", re.I))],
+    "nb-no": [(re.compile(r"^hva er (.+?)\s+i\s+(.+)$", re.I))],
 }
 
 
