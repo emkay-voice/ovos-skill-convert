@@ -1,0 +1,11 @@
+konverter {quantity} til {to_unit}
+regn om {quantity} til {to_unit}
+gjør om {quantity} til {to_unit}
+hvor mange {to_unit} er {quantity}
+hvor mange {to_unit} er det i {quantity}
+hvor mange {to_unit} tilsvarer {quantity}
+hva er {quantity} i {in_unit}
+hva er {quantity} omregnet til {to_unit}
+hva tilsvarer {quantity} i {in_unit}
+{quantity} i {in_unit}
+{quantity} til {to_unit}

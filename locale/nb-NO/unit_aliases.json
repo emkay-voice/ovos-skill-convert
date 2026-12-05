@@ -1,0 +1,141 @@
+{
+  "_notes": [
+    "Norwegian Bokmål, machine-translated first pass from the Danish: 'mil' (10 km) and 'pund' are not mapped; 'tonn' is the metric ton, 'hk'/'hestekraft' metric horsepower; bare 'grader' is only an angle. '_not_after_i': 'i dag' and 'i år' are today and this year."
+  ],
+  "_never_map": [
+    "mil",
+    "pund"
+  ],
+  "length": {
+    "centimeter": "cm",
+    "cm": "cm",
+    "millimeter": "mm",
+    "mm": "mm",
+    "meter": "m",
+    "m": "m",
+    "kilometer": "km",
+    "km": "km",
+    "tomme": "in",
+    "tommer": "in",
+    "fot": "ft",
+    "yard": "yd"
+  },
+  "mass": {
+    "gram": "g",
+    "g": "g",
+    "milligram": "mg",
+    "mg": "mg",
+    "kilogram": "kg",
+    "kilo": "kg",
+    "kg": "kg",
+    "tonn": "metric_ton"
+  },
+  "temperature": {
+    "celsius": "degC",
+    "fahrenheit": "degF",
+    "kelvin": "kelvin"
+  },
+  "time": {
+    "sekund": "second",
+    "sekunder": "second",
+    "minutt": "minute",
+    "minutter": "minute",
+    "time": "hour",
+    "timer": "hour",
+    "dag": "day",
+    "dager": "day",
+    "uke": "week",
+    "uker": "week",
+    "år": "year"
+  },
+  "speed": {
+    "meter per sekund": "m/s",
+    "meter i sekundet": "m/s",
+    "kilometer i timen": "km/h",
+    "kilometer per time": "km/h",
+    "knop": "knot"
+  },
+  "area": {
+    "kvadratmeter": "m**2",
+    "kvadratkilometer": "km**2",
+    "hektar": "hectare"
+  },
+  "volume": {
+    "liter": "liter",
+    "milliliter": "milliliter",
+    "desiliter": "deciliter",
+    "spiseskje": "tablespoon",
+    "spiseskjeer": "tablespoon",
+    "teskje": "teaspoon",
+    "teskjeer": "teaspoon"
+  },
+  "angle": {
+    "grad": "degree",
+    "grader": "degree",
+    "radian": "radian",
+    "radianer": "radian"
+  },
+  "density": {
+    "kilogram per kubikkmeter": "kg/m**3",
+    "gram per kubikkcentimeter": "g/cm**3",
+    "gram per milliliter": "g/mL"
+  },
+  "pressure": {
+    "pascal": "pascal",
+    "kilopascal": "kPa",
+    "bar": "bar",
+    "atmosfære": "atm",
+    "atmosfærer": "atm"
+  },
+  "force": {
+    "newton": "newton"
+  },
+  "energy": {
+    "joule": "joule",
+    "kilojoule": "kilojoule",
+    "kalori": "calorie",
+    "kalorier": "calorie",
+    "kilokalori": "kilocalorie",
+    "kilokalorier": "kilocalorie",
+    "kilowattime": "kilowatt_hour",
+    "kilowattimer": "kilowatt_hour"
+  },
+  "power": {
+    "watt": "watt",
+    "kilowatt": "kilowatt",
+    "hestekraft": "metric_horsepower",
+    "hestekrefter": "metric_horsepower",
+    "hk": "metric_horsepower"
+  },
+  "torque": {
+    "newtonmeter": "newton*meter"
+  },
+  "acceleration": {
+    "meter per sekund i andre": "m/s**2",
+    "tyngdeakselerasjon": "standard_gravity"
+  },
+  "concentration": {
+    "mol per liter": "mol/L",
+    "milligram per desiliter": "mg/dL",
+    "prosent": "percent"
+  },
+  "computer": {
+    "bit": "bit",
+    "byte": "byte",
+    "kilobyte": "kilobyte",
+    "megabyte": "megabyte",
+    "gigabyte": "gigabyte",
+    "terabyte": "terabyte"
+  },
+  "flow": {
+    "liter per minutt": "liter/minute",
+    "kubikkmeter per time": "m**3/hour"
+  },
+  "light": {
+    "lux": "lux"
+  },
+  "_not_after_i": [
+    "dag",
+    "år"
+  ]
+}

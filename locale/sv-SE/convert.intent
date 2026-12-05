@@ -1,0 +1,12 @@
+konvertera {quantity} till {to_unit}
+omvandla {quantity} till {to_unit}
+räkna om {quantity} till {to_unit}
+gör om {quantity} till {to_unit}
+hur många {to_unit} är {quantity}
+hur många {to_unit} går det på {quantity}
+hur många {to_unit} motsvarar {quantity}
+vad är {quantity} i {in_unit}
+vad är {quantity} omräknat till {to_unit}
+vad motsvarar {quantity} i {in_unit}
+{quantity} i {in_unit}
+{quantity} till {to_unit}

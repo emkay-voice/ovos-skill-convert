@@ -201,6 +201,105 @@ T["eu-ES"] = {
 }
 
 
+# Swedish and Norwegian Bokmål: machine translated (emkay-voice/design#3),
+# Norwegian from the Danish. As in Danish, 'mil' (the Scandinavian mile, 10 km)
+# and 'pund' are not mapped, 'ton'/'tonn' is the metric ton, 'hk' metric
+# horsepower, and 'dag'/'år' are left out after 'i' ("i dag", "i år").
+T["sv-SE"] = {
+    "unit_aliases.json": dict(aliases(
+        "Swedish, machine-translated first pass: 'mil' (10 km) and 'skålpund'/'pund' are not mapped; 'ton' is the metric ton, "
+        "'hk'/'hästkraft' metric horsepower; bare 'grader' is only an angle. '_not_after_i': 'i dag' and 'i år' are today and this year.",
+        ["mil", "pund", "skålpund"],
+        length={"centimeter": "cm", "cm": "cm", "millimeter": "mm", "mm": "mm", "meter": "m", "m": "m",
+                "kilometer": "km", "km": "km", "tum": "in", "fot": "ft", "yard": "yd"},
+        mass={"gram": "g", "g": "g", "milligram": "mg", "mg": "mg", "kilogram": "kg", "kilo": "kg", "kg": "kg",
+              "ton": "metric_ton"},
+        time={"sekund": "second", "sekunder": "second", "minut": "minute", "minuter": "minute", "timme": "hour",
+              "timmar": "hour", "dag": "day", "dagar": "day", "vecka": "week", "veckor": "week", "år": "year"},
+        speed={"meter per sekund": "m/s", "meter i sekunden": "m/s", "kilometer i timmen": "km/h",
+               "kilometer per timme": "km/h", "knop": "knot"},
+        area={"kvadratmeter": "m**2", "kvadratkilometer": "km**2", "hektar": "hectare"},
+        volume={"liter": "liter", "milliliter": "milliliter", "deciliter": "deciliter", "matsked": "tablespoon",
+                "matskedar": "tablespoon", "tesked": "teaspoon", "teskedar": "teaspoon"},
+        angle={"grad": "degree", "grader": "degree", "radian": "radian", "radianer": "radian"},
+        density={"kilogram per kubikmeter": "kg/m**3", "gram per kubikcentimeter": "g/cm**3",
+                 "gram per milliliter": "g/mL"},
+        pressure={"pascal": "pascal", "kilopascal": "kPa", "bar": "bar", "atmosfär": "atm", "atmosfärer": "atm"},
+        energy={"joule": "joule", "kilojoule": "kilojoule", "kalori": "calorie", "kalorier": "calorie",
+                "kilokalori": "kilocalorie", "kilokalorier": "kilocalorie", "kilowattimme": "kilowatt_hour",
+                "kilowattimmar": "kilowatt_hour"},
+        power={"watt": "watt", "kilowatt": "kilowatt", "hästkraft": "metric_horsepower",
+               "hästkrafter": "metric_horsepower", "hk": "metric_horsepower"},
+        torque={"newtonmeter": "newton*meter"},
+        acceleration={"meter per sekund i kvadrat": "m/s**2", "tyngdacceleration": "standard_gravity"},
+        concentration={"mol per liter": "mol/L", "milligram per deciliter": "mg/dL", "procent": "percent"},
+        flow={"liter per minut": "liter/minute", "kubikmeter per timme": "m**3/hour"}), _not_after_i=["dag", "år"]),
+    "conversion_failed.dialog": ["något gick fel med den omvandlingen, förlåt"],
+    "conversion_result.dialog": ["{value} {from_unit} är {result} {to_unit}", "det är {result} {to_unit}"],
+    "convert.intent": ["konvertera {quantity} till {to_unit}", "omvandla {quantity} till {to_unit}",
+                       "räkna om {quantity} till {to_unit}", "gör om {quantity} till {to_unit}",
+                       "hur många {to_unit} är {quantity}", "hur många {to_unit} går det på {quantity}",
+                       "hur många {to_unit} motsvarar {quantity}", "vad är {quantity} i {in_unit}",
+                       "vad är {quantity} omräknat till {to_unit}", "vad motsvarar {quantity} i {in_unit}",
+                       "{quantity} i {in_unit}", "{quantity} till {to_unit}"],
+    "convert_last.intent": ["vad är det i {in_unit}", "vad motsvarar det i {in_unit}", "konvertera det till {to_unit}",
+                            "hur många {to_unit} är det"],
+    "incompatible_units.dialog": ["jag kan inte omvandla mellan {from_unit} och {to_unit}, de är inte samma sorts enhet"],
+    "nothing_to_convert.dialog": ["jag har inte hört något tal nyligen som jag kan omvandla", "jag har inget nytt att omvandla"],
+    "unit_not_understood.dialog": ["jag kände inte igen en av enheterna, förlåt", "jag känner inte till den enheten än"],
+    "_skill": {"name": "Enhetsomvandlare",
+               "description": "En enhetsomvandlare – längd, vikt, volym, temperatur, hastighet och mer, med rösten. Helt offline.",
+               "examples": ["konvertera 5 kilometer till meter", "hur många gram är 2 kilo", "vad är 30 grader celsius i fahrenheit"]},
+}
+
+T["nb-NO"] = {
+    "unit_aliases.json": dict(aliases(
+        "Norwegian Bokmål, machine-translated first pass from the Danish: 'mil' (10 km) and 'pund' are not mapped; 'tonn' is the "
+        "metric ton, 'hk'/'hestekraft' metric horsepower; bare 'grader' is only an angle. '_not_after_i': 'i dag' and 'i år' are "
+        "today and this year.",
+        ["mil", "pund"],
+        length={"centimeter": "cm", "cm": "cm", "millimeter": "mm", "mm": "mm", "meter": "m", "m": "m",
+                "kilometer": "km", "km": "km", "tomme": "in", "tommer": "in", "fot": "ft", "yard": "yd"},
+        mass={"gram": "g", "g": "g", "milligram": "mg", "mg": "mg", "kilogram": "kg", "kilo": "kg", "kg": "kg",
+              "tonn": "metric_ton"},
+        time={"sekund": "second", "sekunder": "second", "minutt": "minute", "minutter": "minute", "time": "hour",
+              "timer": "hour", "dag": "day", "dager": "day", "uke": "week", "uker": "week", "år": "year"},
+        speed={"meter per sekund": "m/s", "meter i sekundet": "m/s", "kilometer i timen": "km/h",
+               "kilometer per time": "km/h", "knop": "knot"},
+        area={"kvadratmeter": "m**2", "kvadratkilometer": "km**2", "hektar": "hectare"},
+        volume={"liter": "liter", "milliliter": "milliliter", "desiliter": "deciliter", "spiseskje": "tablespoon",
+                "spiseskjeer": "tablespoon", "teskje": "teaspoon", "teskjeer": "teaspoon"},
+        angle={"grad": "degree", "grader": "degree", "radian": "radian", "radianer": "radian"},
+        density={"kilogram per kubikkmeter": "kg/m**3", "gram per kubikkcentimeter": "g/cm**3",
+                 "gram per milliliter": "g/mL"},
+        pressure={"pascal": "pascal", "kilopascal": "kPa", "bar": "bar", "atmosfære": "atm", "atmosfærer": "atm"},
+        energy={"joule": "joule", "kilojoule": "kilojoule", "kalori": "calorie", "kalorier": "calorie",
+                "kilokalori": "kilocalorie", "kilokalorier": "kilocalorie", "kilowattime": "kilowatt_hour",
+                "kilowattimer": "kilowatt_hour"},
+        power={"watt": "watt", "kilowatt": "kilowatt", "hestekraft": "metric_horsepower",
+               "hestekrefter": "metric_horsepower", "hk": "metric_horsepower"},
+        torque={"newtonmeter": "newton*meter"},
+        acceleration={"meter per sekund i andre": "m/s**2", "tyngdeakselerasjon": "standard_gravity"},
+        concentration={"mol per liter": "mol/L", "milligram per desiliter": "mg/dL", "prosent": "percent"},
+        flow={"liter per minutt": "liter/minute", "kubikkmeter per time": "m**3/hour"}), _not_after_i=["dag", "år"]),
+    "conversion_failed.dialog": ["noe gikk galt med den konverteringen, beklager"],
+    "conversion_result.dialog": ["{value} {from_unit} er {result} {to_unit}", "det er {result} {to_unit}"],
+    "convert.intent": ["konverter {quantity} til {to_unit}", "regn om {quantity} til {to_unit}",
+                       "gjør om {quantity} til {to_unit}", "hvor mange {to_unit} er {quantity}",
+                       "hvor mange {to_unit} er det i {quantity}", "hvor mange {to_unit} tilsvarer {quantity}",
+                       "hva er {quantity} i {in_unit}", "hva er {quantity} omregnet til {to_unit}",
+                       "hva tilsvarer {quantity} i {in_unit}", "{quantity} i {in_unit}", "{quantity} til {to_unit}"],
+    "convert_last.intent": ["hva er det i {in_unit}", "hva tilsvarer det i {in_unit}", "konverter det til {to_unit}",
+                            "hvor mange {to_unit} er det"],
+    "incompatible_units.dialog": ["jeg kan ikke konvertere mellom {from_unit} og {to_unit}, de er ikke samme type enhet"],
+    "nothing_to_convert.dialog": ["jeg har ikke hørt noe tall nylig som jeg kan konvertere", "jeg har ikke noe nytt å konvertere"],
+    "unit_not_understood.dialog": ["jeg kjente ikke igjen en av enhetene, beklager", "jeg kjenner ikke den enheten ennå"],
+    "_skill": {"name": "Enhetsomregner",
+               "description": "En enhetsomregner – lengde, vekt, volum, temperatur, fart og mer, med stemmen. Helt uten nett.",
+               "examples": ["konverter 5 kilometer til meter", "hvor mange gram er 2 kilo", "hva er 30 grader celsius i fahrenheit"]},
+}
+
+
 def main():
     en = json.loads((LOCALE / "en-US" / "skill.json").read_text(encoding="utf-8"))
     for lang, files in T.items():
