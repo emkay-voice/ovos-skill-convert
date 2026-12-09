@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#40DBB0' width='50' height='50' style='vertical-align:bottom'/> Unit Converter
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-convert/main/icon.png' card_color='#40DBB0' width='50' height='50' style='vertical-align:bottom'/> Unit Converter
 
 A local, fully offline unit converter skill for OVOS - no cloud
 dependency, no API key. Conversion math is done with
@@ -19,7 +19,7 @@ the browser, and works on any [OpenVoiceOS](https://openvoiceos.org).
 
 ## Why this exists
 
-![Convert - a classic Windows unit converter utility](docs/convert-legacy.jpg)
+![Convert - a classic Windows unit converter utility](https://raw.githubusercontent.com/emkay-voice/ovos-skill-convert/main/docs/convert-legacy.jpg)
 
 Back in the day, most Windows PCs had a little utility like this one -
 a simple offline converter with tabs for every unit category you could
@@ -185,7 +185,7 @@ If none of those resolve, the skill says so rather than guessing.
 
 ## Development
 
-See [DEVELOPMENT.md](DEVELOPMENT.md).
+See [DEVELOPMENT.md](https://github.com/emkay-voice/ovos-skill-convert/blob/main/DEVELOPMENT.md).
 
 ## Category
 **Utility**
