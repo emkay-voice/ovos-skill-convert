@@ -175,6 +175,14 @@ def _read_number(text, lang):
     return None
 
 
+def _plain(number):
+    """A number as it should be said: rounded to 4 decimals, and a whole
+    number without a trailing '.0' ("384400 kilometers", not
+    "384400.0 kilometers")."""
+    number = round(float(number), 4)
+    return int(number) if number.is_integer() else number
+
+
 def _load_unit_aliases_from_disk():
     """Reads locale/<lang>/unit_aliases.json for every language folder
     that has one, and flattens each into a single {alias: pint_unit}
@@ -353,7 +361,7 @@ class UnitConverter(OVOSSkill):
                 result = UREG.Quantity(value, from_unit).to(to_unit)
             except Exception:
                 return None
-            return str(round(result.magnitude, 4)), 0.8
+            return str(_plain(result.magnitude)), 0.8
         return None
 
     def _aliases_for(self, lang):
@@ -493,9 +501,9 @@ class UnitConverter(OVOSSkill):
             return
 
         self.speak_dialog("conversion_result", {
-            "value": value,
+            "value": _plain(value),
             "from_unit": from_raw,
-            "result": round(result.magnitude, 4),
+            "result": _plain(result.magnitude),
             "to_unit": to_raw,
         })
 
