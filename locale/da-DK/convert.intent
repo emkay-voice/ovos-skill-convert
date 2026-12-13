@@ -10,4 +10,3 @@ hvad er {quantity} i {in_unit}
 hvad er {quantity} omregnet til {to_unit}
 hvad svarer {quantity} til i {in_unit}
 {quantity} i {in_unit}
-{quantity} til {to_unit}
