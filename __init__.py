@@ -95,6 +95,7 @@ from pathlib import Path
 
 from numtag import Form, Reason, UnsupportedLanguageError, tag_numbers
 from ovos_workshop.skills import OVOSSkill
+from ovos_bus_names import add_event_both
 from ovos_workshop.decorators import intent_handler, common_query
 from ovos_utils.parse import match_one
 
@@ -334,7 +335,7 @@ class UnitConverter(OVOSSkill):
         # skill's own - see module docstring's "FOLLOW-UP CONVERSION"
         # section for why. add_event() (not raw self.bus.on()) so the
         # listener is cleaned up automatically on skill shutdown.
-        self.add_event("speak", self.handle_speak_event)
+        add_event_both(self, "speak", self.handle_speak_event)   # and ovos.utterance.speak, once
 
     @common_query()
     def handle_common_query(self, phrase, lang):
