@@ -508,7 +508,8 @@ class UnitConverter(OVOSSkill):
             "to_unit": to_raw,
         })
 
-    @intent_handler("convert.intent")
+    # "how many days until christmas" is the calendar's sum, not a conversion
+    @intent_handler("convert.intent", voc_blacklist=["days_until"])
     def handle_convert(self, message):
         to_raw = message.data.get("to_unit") or message.data.get("in_unit")
         value, from_raw = self._split_quantity(message.data.get("quantity"), self.lang)
