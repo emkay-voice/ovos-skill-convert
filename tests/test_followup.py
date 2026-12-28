@@ -126,3 +126,21 @@ def test_handle_convert_last_with_fresh_context_converts(skill):
     skill.speak_dialog.assert_called_once_with("conversion_result", {
         "value": 10.0, "from_unit": "kilometers", "result": 10000.0, "to_unit": "meters",
     })
+
+
+def test_a_number_said_in_words_by_another_skill(skill):
+    # ovos-skill-wikidata spells its numbers out
+    assert skill._find_last_quantity_in_text(
+        "Eiffel Tower is three hundred and thirty metres high.", "en-us") == (330.0, "m", "metres")
+
+
+def test_words_that_are_mostly_ordinary_speech_are_left_alone(skill):
+    assert skill._find_last_quantity_in_text("a mile away", "en-us") is None
+    assert skill._find_last_quantity_in_text("one minute, please", "en-us") is None
+
+
+@pytest.mark.parametrize("lang,word,metres", [
+    ("da-dk", "alen", 0.6277), ("nb-no", "alen", 0.6275), ("sv-se", "alnar", 0.5938), ("en-us", "ells", 1.143)])
+def test_the_old_ells(skill, lang, word, metres):
+    unit = skill._resolve_unit(word, lang)
+    assert _module.UREG(f"1 {unit}").to("m").magnitude == pytest.approx(metres, abs=1e-4)

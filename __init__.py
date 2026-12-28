@@ -69,11 +69,10 @@ follow-up conversion off the first one's result.
 
 Known limitations of the text scanner, left as-is rather than over-
 engineered for a heuristic feature:
-- Only digit-written numbers are found (e.g. "52,000"), not spelled-
-  out words - this matches how OVOS dialog rendering normally emits
-  numbers (TTS verbalizes digits into speech downstream, the bus
-  message text itself keeps them as digits), and keeps a word like
-  "one" in ordinary speech from becoming a remembered quantity.
+- Numbers are found as digits ("52,000") and as words ("three hundred
+  and thirty metres" - some skills spell them out before they speak).
+  A spelled-out "one", an article and a word that is also something
+  else ("second") are left alone: they are mostly ordinary speech.
 - Scientific notation ("7.3\u00d710\u00b2\u00b2") is not recognized.
 - Digits are read by numtag in the message language's own notation
   ("52.000" and "0,1" in Danish, "52,000" and "0.1" in English); a
@@ -108,6 +107,13 @@ UREG = pint.UnitRegistry()
 # (see module docstring's "Light" paragraph), so a custom definition
 # is enough to support it: 1 foot-candle = 1 lumen/ft^2 by definition.
 UREG.define("foot_candle = lumen / foot ** 2 = fc")
+
+# the old ells, each country its own: Danish and Norwegian alen (two feet),
+# Swedish aln, English ell (45 inches)
+UREG.define("danish_ell = 0.6277 * meter")
+UREG.define("norwegian_ell = 0.6275 * meter")
+UREG.define("swedish_ell = 0.5938 * meter")
+UREG.define("english_ell = 45 * inch")
 
 UNIT_MATCH_THRESHOLD = 0.8
 CONTEXT_TTL_SECONDS = 60
@@ -439,8 +445,8 @@ class UnitConverter(OVOSSkill):
         return 1, text
 
     def _find_last_quantity_in_text(self, text, lang):
-        """Scans text for every (number, unit) pair - a digit number
-        immediately followed by up to CONTEXT_MAX_UNIT_WORDS words
+        """Scans text for every (number, unit) pair - a number, digits
+        or spelled out, immediately followed by up to CONTEXT_MAX_UNIT_WORDS words
         that exactly match a known alias for `lang` - and returns the
         LAST one found, or None if there are none. Exact match only
         (no fuzzy match_one here) - this runs on every utterance any
@@ -449,9 +455,9 @@ class UnitConverter(OVOSSkill):
         aliases = self._aliases_for(lang)
         result = None
         for m in _numbers(text, lang):
-            if m.form is not Form.DIGITS:
-                continue
             value = float(Fraction(m.value))
+            if m.form is not Form.DIGITS and (not _is_real_number(m) or value == 1):
+                continue
             after_words = text[m.char_span[1]:].strip().split()
             for window in range(min(CONTEXT_MAX_UNIT_WORDS, len(after_words)), 0, -1):
                 candidate = " ".join(after_words[:window]).strip(".,!?;:\u00bb\u00ab\"'").lower()

@@ -18,7 +18,9 @@
     "km": "km",
     "tum": "in",
     "fot": "ft",
-    "yard": "yd"
+    "yard": "yd",
+    "aln": "swedish_ell",
+    "alnar": "swedish_ell"
   },
   "mass": {
     "gram": "g",

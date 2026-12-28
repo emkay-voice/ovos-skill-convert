@@ -70,8 +70,10 @@ Skill: "3.937 inches is 0.3281 feet"
 
 If nothing recent was heard, it says so rather than guessing. See the
 module docstring in `__init__.py` ("FOLLOW-UP CONVERSION") for the
-known limitations of this heuristic (digit-written numbers only, no
-scientific notation, locale-guessed decimal separator).
+known limitations of this heuristic (no scientific notation,
+locale-guessed decimal separator). Numbers count as digits and as words:
+"three hundred and thirty metres" from another skill can be asked for in
+feet, inches – or ells.
 
 ## Status
 
